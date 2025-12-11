@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warranty Register</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Warranty Register</h1>
+            <p>Register your device for warranty protection</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="register">Register Device</button>
+            <button class="tab-btn" data-tab="lookup">Lookup Warranty</button>
+        </div>
+
+        <div id="register" class="tab-content active">
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="device_name">Device Name *</label>
+                    <input type="text" id="device_name" name="device_name" required placeholder="e.g., iPhone 15 Pro">
+                </div>
+
+                <div class="form-group">
+                    <label for="serial_number">Serial Number *</label>
+                    <input type="text" id="serial_number" name="serial_number" required placeholder="e.g., ABC123456">
+                </div>
+
+                <div class="form-group">
+                    <label for="purchase_date">Purchase Date *</label>
+                    <input type="date" id="purchase_date" name="purchase_date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="warranty_period_months">Warranty Period (months)</label>
+                    <input type="number" id="warranty_period_months" name="warranty_period_months" value="12" min="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="customer_name">Customer Name *</label>
+                    <input type="text" id="customer_name" name="customer_name" required placeholder="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label for="customer_email">Customer Email *</label>
+                    <input type="email" id="customer_email" name="customer_email" required placeholder="john@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="customer_phone">Customer Phone</label>
+                    <input type="tel" id="customer_phone" name="customer_phone" placeholder="+1234567890">
+                </div>
+
+                <button type="submit" class="btn">Register Warranty</button>
+            </form>
+
+            <div id="register-result" class="result hidden"></div>
+        </div>
+
+        <div id="lookup" class="tab-content">
+            <form id="lookup-form">
+                <div class="form-group">
+                    <label for="lookup_serial">Serial Number</label>
+                    <input type="text" id="lookup_serial" name="lookup_serial" required placeholder="Enter serial number">
+                </div>
+                <button type="submit" class="btn">Look Up Warranty</button>
+            </form>
+
+            <div id="lookup-result" class="result hidden"></div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
